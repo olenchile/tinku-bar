@@ -43,6 +43,12 @@ const PATTERN = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 
 // ─── HELPERS ──────────────────────────────────────────────────────────────────
 
+/** Muestra solo el nombre base, sin la descripción entre paréntesis */
+function shortName(s: string): string {
+  const idx = s.indexOf("(");
+  return idx > 0 ? s.slice(0, idx).trim() : s;
+}
+
 function Items({ items, textColor }: { items: string[]; textColor: string }) {
   const filtered = items.filter(Boolean);
   if (filtered.length === 0) {
@@ -60,6 +66,7 @@ function Items({ items, textColor }: { items: string[]; textColor: string }) {
           style={{
             fontFamily: SERIF2,
             fontSize: 12.5,
+            fontWeight: 700,
             color: textColor,
             lineHeight: 1.45,
             paddingLeft: 12,
@@ -68,7 +75,7 @@ function Items({ items, textColor }: { items: string[]; textColor: string }) {
           }}
         >
           <span style={{ position: "absolute", left: 0, color: C.gold }}>–</span>
-          {item}
+          {shortName(item)}
         </div>
       ))}
     </>
@@ -271,7 +278,7 @@ export default function MinutaPreview({ minuta }: { minuta: MinutaSemanal }) {
                 </div>
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "2px 20px" }}>
                   {minuta.hipocaloricos.filter(Boolean).map((e, i) => (
-                    <div key={i} style={{ fontFamily: SERIF2, fontSize: 10, color: C.hipoText, lineHeight: 1.35, paddingLeft: 12, position: "relative" }}>
+                    <div key={i} style={{ fontFamily: SERIF2, fontSize: 10, fontWeight: 700, color: C.hipoText, lineHeight: 1.35, paddingLeft: 12, position: "relative" }}>
                       <span style={{ position: "absolute", left: 0, color: "#3d7a72" }}>–</span>
                       {e}
                     </div>

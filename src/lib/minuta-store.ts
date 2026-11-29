@@ -2,7 +2,7 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import type { MinutaSemanal } from "./minuta-types";
 
-// ─── DATOS POR DEFECTO (basados en la minuta de la imagen) ───────────────────
+// ─── DATOS POR DEFECTO — MINUTA ACTUALIZADA ──────────────────────────────────
 
 export const DEFAULT_MINUTA: MinutaSemanal = {
   titulo: "MINUTA SEMANAL TINKU",
@@ -14,6 +14,7 @@ export const DEFAULT_MINUTA: MinutaSemanal = {
     "ENSALADA PASTA CESAR (MIX DE LECHUGA, ESPIRALES TRISABOR, CROTONES, POLLO EN CUBOS, QUESO PARMESANO + SALSA)",
     "ENSALADA CESAR TRADICIONAL (MIX de lechuga crotones, pollo en cubos, queso parmesano y salsa)",
     "VEGETALES CON LOMITOS AL AGUA O POLLO A LA PLANCHA",
+    "GOHAN DE POLLO (arroz, sushi, queso crema, palta, trocitos de pollo, y salsa teriyaki)",
   ],
   dias: {
     lunes: {
@@ -22,55 +23,62 @@ export const DEFAULT_MINUTA: MinutaSemanal = {
         "RAVIOLES DE CARNE CON SALSA PESTO",
         "TORTILLA DE VERDURAS + AG",
         "LENTEJAS CON LONGANIZA",
+        "HUMITA / TOMATE",
+        "EMPANADA NAPOLITANA",
       ],
       veganos: [
         "LENTEJAS CON QUINOA Y ESPINACA",
         "HAMBURGUESA SOYA",
         "CESAR CON GRISPY",
       ],
-      agregados: ["ARROZ", "PAPA MAYO", "CORBATITAS"],
-      ensaladas: ["MIXTA", "BETARRAGA", "CEBOLLA ESCABECHE"],
-      postres: ["JALEA", "MACEDONIA"],
+      agregados: ["ARROZ", "ENSALADA RUSA", "ESPIRALES"],
+      ensaladas: ["MIXTA", "BETARRAGA", "HABAS CON CEBOLLA"],
+      postres: ["JALEA", "MEDIA LUNA RELLENA CON CREMA PASTELERA"],
     },
     martes: {
       platos: [
-        "PULPA AL HORNO + AG",
-        "BUDÍN DE ZAPALLITO + AG",
-        "CAZUELA DE VACUNO",
-        "POROTOS CON RIENDA",
+        "CARNE AL JUGO / TALLARINES",
+        "TORTILLA DE ESPINACA",
+        "CAZUELA DE AVE",
+        "HUMITA CON ENSALADA DE TOMATES",
         "EMPANADA HOJA QUESO 2 UNI",
+        "EMPANADA MECHADA QUESO",
       ],
       veganos: [
         "ESPIRALES A LA BOLOÑESA CON CARNE SOYA",
         "HAMBURGUESA DE SOYA + AG",
         "CESAR CON CRISPY",
       ],
-      agregados: ["ARROZ JARDINERA", "PAPA BRAVAS", "CORBATITAS"],
+      agregados: ["ARROZ JARDINERA", "PAPAS AL ROMERO", "CORBATITAS"],
       ensaladas: ["MIXTA", "APIO", "CEBOLLA EN ESCABECHE"],
-      postres: ["JALEA", "QUEQUE VAINILLA"],
+      postres: ["JALEA", "HELADO"],
     },
     miercoles: {
       platos: [
         "GUATITA A LA JARDINERA + AG",
-        "CARNE AL JUGO + AG",
+        "LASAÑA DE CARNE",
         "GUISO DE ACELGA + AG",
         "EMPANADA HOJA QUESO 2 UNI",
+        "HUMITAS CON TOMATE",
+        "EMPANADA CHAMPIÑON QUESO",
       ],
       veganos: [
         "GUISO DE ACELGA",
         "HAMBURGUESA SOYA + AGREG",
         "CESAR CON VEGAN BURGER",
       ],
-      agregados: ["ARROZ", "TALLARINES", "PAPA COCIDA"],
+      agregados: ["ARROZ", "PAPA COCIDA", "ESPIRALES"],
       ensaladas: ["MIXTA", "APIO", "COLIFLOR"],
-      postres: ["JALEA", "COLEGIAL"],
+      postres: ["JALEA", "FLAN DE CHOCOLATE"],
     },
     jueves: {
       platos: [
         "PESCADO FRITO + AG",
         "CHARQUICAN CON HUEVO FRITO",
-        "PANTRUCAS CASERA",
-        "POROTOS CON RIENDA Y LONGANÍA",
+        "CAZUELA DE AVE",
+        "POROTOS CON RIENDA Y LONGANIZA",
+        "HUMITAS CON TOMATE",
+        "EMPANADA CHAMPIÑON QUESO",
       ],
       veganos: [
         "CHARQUICAN CON CHAPIÑONES",
@@ -83,9 +91,12 @@ export const DEFAULT_MINUTA: MinutaSemanal = {
     viernes: {
       platos: [
         "COSTILLAR ASADA + AG",
-        "SANDWICH DE MECHADA ITALIANA + PAPA FRITA",
+        "SANDWICH DE MECHADA ITALIANA + PAPAS FRITAS",
         "POROTOS CON RIENDA Y LONGANIZA",
         "EMPANADA HOJA QUESO",
+        "SANDWICH DE BARROS LUCOS + PAPAS FRITAS",
+        "AJÍ DE GALLINA",
+        "HUMITAS CON TOMATE",
       ],
       veganos: [
         "BISTEC DE SAITAN + AG",
@@ -94,7 +105,7 @@ export const DEFAULT_MINUTA: MinutaSemanal = {
       ],
       agregados: ["ARROZ", "ESPIRALES", "PURÉ"],
       ensaladas: ["MIXTA", "APIO", "CHILENA"],
-      postres: ["JALEA", "PLÁTANO"],
+      postres: ["JALEA", "HELADO"],
     },
   },
 };
