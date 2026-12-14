@@ -1608,33 +1608,43 @@ function EditorMenuSabado({ data, setData }: { data: MenuSabadoState; setData: R
   );
 }
 
-// ─── MENÚ DÍA PDF PREVIEW (2 páginas carta 216×279mm portrait) ───────────────
+// ─── NUEVO DISEÑO VERDE OLIVO (22×34cm) ───────────────────────────────────────
 const MDPDF = {
-  bg: "#faf6ee",
-  gold: "#b8952a",
-  dark: "#1e1a12",
-  terracota: "#b84520",
-  cream: "#f5edd8",
-  pattern: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill='%23c8a96e' fill-opacity='0.07'%3E%3Cpath d='M0 0h4v4H0zm8 0h4v4H8zm8 0h4v4h-4zm8 0h4v4h-4zm8 0h4v4h-4zM4 4h4v4H4zm8 0h4v4h-4zm8 0h4v4h-4zm8 0h4v4h-4zM0 8h4v4H0zm16 0h4v4h-4zm16 0h4v4h-4zM4 12h4v4H4zm8 0h4v4h-4zm16 0h4v4h-4zM0 16h4v4H0zm8 8h4v4H8zm16-8h4v4h-4zM4 20h4v4H4zm8 0h4v4h-4zm8 0h4v4h-4zm8 0h4v4h-4zM0 24h4v4H0zm8 0h4v4H8zm8 0h4v4h-4zm8 0h4v4h-4zm8 0h4v4h-4zM4 28h4v4H4zm8 0h4v4h-4zm8 0h4v4h-4zm8 0h4v4h-4zM0 32h4v4H0zm8 0h4v4H8zm8 0h4v4h-4zm8 0h4v4h-4zm8 0h4v4h-4zM4 36h4v4H4zm8 0h4v4h-4zm8 0h4v4h-4zm8 0h4v4h-4z'/%3E%3C%2Fg%3E%3C%2Fsvg%3E")`,
+  // Paleta verde olivo fiel al nuevo diseño
+  bg: "#f7f6f1",           // papel crema header
+  oliveMain: "#6f7046",    // verde olivo principal
+  oliveDark: "#585936",    // verde olivo oscuro títulos
+  inkCream: "#f8f6ea",     // texto claro sobre verde
+  inkSoft: "#e6e3cf",      // texto secundario/descripción
+  gold: "#a2b046",         // acento dorado-verde
+  dark: "#1f201a",         // texto oscuro sobre fondo claro
+  terracota: "#585936",    // reutilizamos oliveDark como acento principal
+  cream: "#f7f6f1",
+  pattern: "",             // sin patrón extra
   serif: "'Playfair Display', Georgia, serif",
-  serif2: "'Cormorant Garamond', Georgia, serif",
+  serif2: "'Montserrat', 'Cormorant Garamond', Georgia, serif",
+  lobster: "'Lobster', cursive",
 };
 
+// Header crema del diseño nuevo (fuera del área verde)
 function MDPagHdr({ titulo, subtitulo, pagina }: { titulo: string; subtitulo?: string; pagina: number }) {
   return (
-    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 14, paddingBottom: 10, borderBottom: `1px solid ${MDPDF.gold}` }}>
-      <div style={{ width: 48, height: 48, borderRadius: "50%", border: `1.5px solid ${MDPDF.gold}`, display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden", padding: 3, flexShrink: 0, backgroundColor: "rgba(255,255,255,0.3)" }}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/logos/tinku.svg" alt="Tinku" style={{ width: "100%", height: "100%", objectFit: "contain", filter: "brightness(0.15) sepia(1) hue-rotate(10deg) saturate(3)" }} />
+    <div style={{ textAlign: "center", paddingBottom: "0.3cm", position: "relative" }}>
+      {/* Logo TINKU estilo Lobster */}
+      <div style={{ display: "inline-block" }}>
+        <div style={{ fontFamily: MDPDF.lobster, fontSize: 22, color: MDPDF.oliveDark, lineHeight: 0.9, letterSpacing: "0.01em" }}>TINKU</div>
+        <div style={{ fontFamily: MDPDF.lobster, fontSize: 30, color: MDPDF.oliveDark, marginTop: -2, lineHeight: 0.9 }}>Restobar</div>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6, marginTop: 4 }}>
+          <span style={{ width: 20, height: 1.5, background: MDPDF.oliveDark, display: "inline-block" }} />
+          <span style={{ background: MDPDF.oliveDark, color: MDPDF.cream, padding: "2px 8px", borderRadius: 999, fontSize: 7, fontFamily: MDPDF.serif2, fontWeight: 700, letterSpacing: "0.08em" }}>QUINTA NORMAL</span>
+          <span style={{ width: 20, height: 1.5, background: MDPDF.oliveDark, display: "inline-block" }} />
+        </div>
       </div>
-      <div style={{ textAlign: "center", flex: 1 }}>
-        <div style={{ fontFamily: MDPDF.serif, fontSize: 26, fontWeight: 900, color: MDPDF.dark, letterSpacing: "0.18em", lineHeight: 1 }}>TINKU</div>
-        <div style={{ fontFamily: MDPDF.serif2, fontSize: 11, color: "#8a7a5a", letterSpacing: "0.2em", fontStyle: "italic" }}>Restobar · Nueva Extremadura #4402</div>
-        <div style={{ fontFamily: MDPDF.serif, fontSize: 16, fontWeight: 700, color: MDPDF.terracota, letterSpacing: "0.12em", textTransform: "uppercase" as const, marginTop: 4 }}>{titulo}</div>
-        {subtitulo && <div style={{ fontFamily: MDPDF.serif2, fontSize: 11, color: "#8a7a5a", fontStyle: "italic", marginTop: 1 }}>{subtitulo}</div>}
-      </div>
-      <div style={{ fontFamily: MDPDF.serif2, fontSize: 10, color: "#b0a080", fontStyle: "italic", textAlign: "right" }}>
-        {pagina} / 2
+      {/* Título de la carta */}
+      <div style={{ marginTop: "0.25cm", display: "flex", justifyContent: "center", alignItems: "baseline", position: "relative" }}>
+        <div style={{ fontFamily: MDPDF.serif, fontSize: 21, fontWeight: 600, color: MDPDF.oliveDark, letterSpacing: "0.01em" }}>{titulo}</div>
+        {subtitulo && <div style={{ fontFamily: MDPDF.serif2, fontSize: 9, color: MDPDF.oliveDark, fontWeight: 500, marginLeft: 10 }}>{subtitulo}</div>}
+        <div style={{ position: "absolute", right: 0, bottom: 2, fontFamily: MDPDF.serif2, fontSize: 8, color: MDPDF.oliveDark }}>{pagina} / 2</div>
       </div>
     </div>
   );
@@ -1679,57 +1689,112 @@ function MDSeccion({ titulo, items, color, dual }: {
   );
 }
 
+// ─── MARCA DE AGUA ANDINA ─────────────────────────────────────────────────────
+const WatermarkSVG = () => (
+  <svg
+    viewBox="0 0 816 1123"
+    width="816" height="1123"
+    style={{ position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none", zIndex: 0 }}
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <g fill="none" stroke="rgba(28,46,120,0.055)" strokeWidth="1.2">
+      {/* Chakana / Cruz Andina central grande */}
+      <path d="M388 390 L428 390 L428 350 L468 350 L468 390 L508 390 L508 430 L468 430 L468 470 L428 470 L428 430 L388 430 Z" strokeWidth="1.5"/>
+      {/* Espirales andinas */}
+      <path d="M200 200 Q230 170 260 200 Q290 230 260 260 Q230 290 200 260 Q170 230 200 200 Q215 215 230 200 Q245 185 260 200 Q275 215 260 230 Q245 245 230 230"/>
+      <path d="M580 200 Q610 170 640 200 Q670 230 640 260 Q610 290 580 260 Q550 230 580 200 Q595 215 610 200 Q625 185 640 200 Q655 215 640 230 Q625 245 610 230"/>
+      <path d="M200 820 Q230 790 260 820 Q290 850 260 880 Q230 910 200 880 Q170 850 200 820"/>
+      <path d="M580 820 Q610 790 640 820 Q670 850 640 880 Q610 910 580 880 Q550 850 580 820"/>
+      {/* Líneas andinas horizontales */}
+      <line x1="80" y1="560" x2="736" y2="560" strokeWidth="0.6" strokeDasharray="4 6"/>
+      <line x1="80" y1="580" x2="736" y2="580" strokeWidth="0.4" strokeDasharray="2 8"/>
+      {/* Cazuela / olla estilizada */}
+      <ellipse cx="408" cy="750" rx="80" ry="30" strokeWidth="1.2"/>
+      <path d="M328 750 L308 820 Q408 850 508 820 L488 750" strokeWidth="1.2"/>
+      <line x1="328" y1="730" x2="338" y2="750" strokeWidth="1.5" strokeLinecap="round"/>
+      <line x1="488" y1="730" x2="478" y2="750" strokeWidth="1.5" strokeLinecap="round"/>
+      <path d="M368 730 Q408 710 448 730" strokeWidth="1.2"/>
+      {/* Líneas de vapor */}
+      <path d="M378 700 Q382 680 378 660" strokeWidth="0.8" strokeDasharray="3 3"/>
+      <path d="M408 695 Q412 675 408 655" strokeWidth="0.8" strokeDasharray="3 3"/>
+      <path d="M438 700 Q434 680 438 660" strokeWidth="0.8" strokeDasharray="3 3"/>
+      {/* Círculo exterior logo TINKU */}
+      <circle cx="408" cy="440" r="130" strokeWidth="0.8" strokeDasharray="6 4"/>
+      <circle cx="408" cy="440" r="145" strokeWidth="0.5" strokeDasharray="3 6"/>
+      {/* Rombos andinos decorativos */}
+      <path d="M140 400 L160 420 L140 440 L120 420 Z" strokeWidth="1"/>
+      <path d="M650 400 L670 420 L650 440 L630 420 Z" strokeWidth="1"/>
+      <path d="M140 500 L160 520 L140 540 L120 520 Z" strokeWidth="0.8"/>
+      <path d="M650 500 L670 520 L650 540 L630 520 Z" strokeWidth="0.8"/>
+      {/* Líneas verticales laterales */}
+      <line x1="100" y1="150" x2="100" y2="950" strokeWidth="0.5" strokeDasharray="4 8"/>
+      <line x1="716" y1="150" x2="716" y2="950" strokeWidth="0.5" strokeDasharray="4 8"/>
+      {/* Patrón zig-zag andino superior */}
+      <path d="M80 130 L120 110 L160 130 L200 110 L240 130 L280 110 L320 130 L360 110 L400 130 L440 110 L480 130 L520 110 L560 130 L600 110 L640 130 L680 110 L720 130" strokeWidth="0.7"/>
+      {/* Patrón zig-zag andino inferior */}
+      <path d="M80 980 L120 960 L160 980 L200 960 L240 980 L280 960 L320 980 L360 960 L400 980 L440 960 L480 980 L520 960 L560 980 L600 960 L640 980 L680 960 L720 980" strokeWidth="0.7"/>
+    </g>
+    {/* Texto TINKU marca de agua */}
+    <text x="408" y="460" textAnchor="middle" fontFamily="serif" fontSize="52" fontWeight="900" fill="rgba(28,46,120,0.04)" letterSpacing="12">TINKU</text>
+    <text x="408" y="490" textAnchor="middle" fontFamily="serif" fontSize="14" fill="rgba(28,46,120,0.04)" letterSpacing="6">RESTOBAR</text>
+  </svg>
+);
+
 function MDPagina({ children, id }: { children: React.ReactNode; id: string }) {
   return (
     <div
       id={id}
       data-menu-dia-page="true"
       style={{
-        width: "216mm",
+        width: "22cm",
+        height: "34cm",
+        overflow: "hidden",
         position: "relative",
         backgroundColor: MDPDF.bg,
-        backgroundImage: MDPDF.pattern,
-        padding: "8mm 10mm 10mm",
+        padding: "0.7cm 0.95cm 0.95cm 0.95cm",
         boxSizing: "border-box" as const,
+        display: "flex",
+        flexDirection: "column",
       }}
     >
-      {/* Bordes dorados */}
-      <div style={{ position: "absolute", inset: 5, border: `1px solid ${MDPDF.gold}`, borderRadius: 6, pointerEvents: "none" as const, zIndex: 1 }} />
-      <div style={{ position: "absolute", inset: 8, border: `0.5px solid #dfc090`, borderRadius: 4, pointerEvents: "none" as const, zIndex: 1 }} />
-      {/* Ornamentos esquinas */}
-      {[{ top: 8, left: 8 }, { top: 8, right: 8 }, { bottom: 8, left: 8 }, { bottom: 8, right: 8 }].map((pos, i) => (
-        <div key={i} style={{ position: "absolute", ...pos, zIndex: 2 }}>
-          <svg viewBox="0 0 24 24" width={14} height={14} fill="#b8860b" style={{ opacity: 0.4, transform: i % 2 === 1 ? "scaleX(-1)" : undefined }}>
-            <circle cx="12" cy="12" r="2.5" />
-            <ellipse cx="12" cy="6" rx="2" ry="4" />
-            <ellipse cx="12" cy="18" rx="2" ry="4" />
-            <ellipse cx="6" cy="12" rx="4" ry="2" />
-            <ellipse cx="18" cy="12" rx="4" ry="2" />
-          </svg>
-        </div>
-      ))}
-      <div style={{ position: "relative", zIndex: 2 }}>{children}</div>
+      {/* Contenido header crema + cuerpo verde olivo */}
+      <div style={{ position: "relative", zIndex: 2, display: "flex", flexDirection: "column", height: "100%" }}>
+        {children}
+      </div>
     </div>
   );
 }
 
 // Helpers de items estáticos para el PDF completo
 const mdFmt = (p: number) => `$${p.toLocaleString("es-CL")}`;
+// Item con línea punteada estilo San Camilo — sobre fondo verde olivo
 function MDItemSimple({ nombre, precio, desc }: { nombre: string; precio?: string; desc?: string }) {
   return (
-    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 4, marginBottom: 2.5, paddingBottom: 2, borderBottom: "0.5px solid rgba(200,169,110,0.12)" }}>
-      <div>
-        <span style={{ fontFamily: MDPDF.serif2, fontSize: 11, fontWeight: 700, color: MDPDF.dark, lineHeight: 1.3, textTransform: "uppercase" as const }}>{nombre}</span>
-        {desc && <div style={{ fontFamily: MDPDF.serif2, fontSize: 9, color: "#7a6a4a", fontStyle: "italic" }}>{desc}</div>}
+    <div style={{ marginBottom: "0.16cm" }}>
+      <div style={{ display: "flex", alignItems: "baseline", width: "100%" }}>
+        <span style={{ fontFamily: MDPDF.serif2, fontSize: 9.5, fontWeight: 700, color: MDPDF.inkCream, whiteSpace: "nowrap" as const, textTransform: "uppercase" as const }}>{nombre}</span>
+        <span style={{ flex: 1, borderBottom: "1.2px dotted rgba(248,246,234,0.65)", margin: "0 0.1cm", position: "relative", top: -2, minWidth: "0.25cm" }} />
+        {precio && <span style={{ fontFamily: MDPDF.serif2, fontSize: 9.5, fontWeight: 700, color: MDPDF.inkCream, whiteSpace: "nowrap" as const, flexShrink: 0 }}>{precio}</span>}
       </div>
-      {precio && <span style={{ fontFamily: MDPDF.serif, fontWeight: 700, fontSize: 10.5, color: "#9a7d3a", whiteSpace: "nowrap" as const, flexShrink: 0 }}>{precio}</span>}
+      {desc && <div style={{ fontFamily: MDPDF.serif2, fontSize: 7.5, color: MDPDF.inkSoft, lineHeight: 1.2, marginTop: 1 }}>{desc}</div>}
     </div>
   );
 }
-function MDBloque({ titulo, children, color, style: extraStyle }: { titulo: string; children: React.ReactNode; color: { bg: string; border: string; label: string }; style?: React.CSSProperties }) {
+// Divisor de categoría con líneas laterales (category-divider del diseño)
+function MDDivider({ titulo, style: extraStyle }: { titulo: string; style?: React.CSSProperties }) {
   return (
-    <div style={{ backgroundColor: color.bg, border: `1px solid ${color.border}`, borderRadius: 6, padding: "6px 10px", marginBottom: 7, ...extraStyle }}>
-      <div style={{ fontFamily: MDPDF.serif, fontWeight: 700, fontSize: 10, color: color.label, letterSpacing: "0.08em", textTransform: "uppercase" as const, marginBottom: 4, paddingBottom: 3, borderBottom: `0.5px solid ${color.border}` }}>{titulo}</div>
+    <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "0.22cm", margin: "0.1cm 0 0.2cm 0", ...extraStyle }}>
+      <span style={{ flex: 1, height: 1, backgroundColor: "rgba(248,246,234,0.55)" }} />
+      <span style={{ fontFamily: MDPDF.serif2, fontSize: 10, fontWeight: 700, color: MDPDF.inkCream, textAlign: "center" as const, lineHeight: 1.15 }}>{titulo}</span>
+      <span style={{ flex: 1, height: 1, backgroundColor: "rgba(248,246,234,0.55)" }} />
+    </div>
+  );
+}
+// Bloque de contenido (ya no usa color propio — todo va sobre verde olivo)
+function MDBloque({ titulo, children, color: _color, style: extraStyle }: { titulo: string; children: React.ReactNode; color: { bg: string; border: string; label: string }; style?: React.CSSProperties }) {
+  return (
+    <div style={{ marginBottom: "0.3cm", ...extraStyle }}>
+      <MDDivider titulo={titulo} />
       {children}
     </div>
   );
@@ -1745,25 +1810,41 @@ function MenuDiaPDFPreview({ data }: { data: MenuDiaState }) {
   const colVi = { bg: "rgba(90,26,56,0.07)", border: "#c8a96e", label: "#5a1a38" };
   const colC = { bg: "rgba(90,58,26,0.07)", border: "#c8a96e", label: "#5a3a1a" };
 
+  // Colación/Ejecutivo como badges sobre fondo olivo
+  const PDualBadges = () => (
+    <div style={{ display: "flex", gap: 8, marginBottom: "0.3cm" }}>
+      <div style={{ background: "rgba(248,246,234,0.15)", border: "1px solid rgba(248,246,234,0.5)", borderRadius: 4, padding: "4px 12px" }}>
+        <span style={{ fontFamily: MDPDF.serif2, fontWeight: 700, fontSize: 10, color: MDPDF.inkCream }}>Ejecutivo: </span>
+        <span style={{ fontFamily: MDPDF.serif2, fontSize: 9.5, color: MDPDF.inkSoft, fontStyle: "italic" }}>Plato de fondo con consomé, ensalada, postre y bebida</span>
+      </div>
+      <div style={{ background: "rgba(248,246,234,0.15)", border: "1px solid rgba(248,246,234,0.5)", borderRadius: 4, padding: "4px 12px" }}>
+        <span style={{ fontFamily: MDPDF.serif2, fontWeight: 700, fontSize: 10, color: MDPDF.inkCream }}>Colación: </span>
+        <span style={{ fontFamily: MDPDF.serif2, fontSize: 9.5, color: MDPDF.inkSoft, fontStyle: "italic" }}>Plato de fondo con consomé, ensalada o postre</span>
+      </div>
+    </div>
+  );
   const PDualHeader = () => (
-    <div style={{ display: "flex", justifyContent: "flex-end", gap: 24, marginBottom: 4 }}>
-      <span style={{ fontFamily: MDPDF.serif, fontWeight: 700, fontSize: 10, color: "#9a7d3a" }}>COLACIÓN</span>
-      <span style={{ fontFamily: MDPDF.serif, fontWeight: 700, fontSize: 10, color: "#2e7d32" }}>EJECUTIVO</span>
+    <div style={{ display: "flex", justifyContent: "flex-end", gap: 20, marginBottom: 4 }}>
+      <span style={{ fontFamily: MDPDF.serif2, fontWeight: 700, fontSize: 9.5, color: MDPDF.inkSoft, letterSpacing: "0.06em" }}>COLACIÓN</span>
+      <span style={{ fontFamily: MDPDF.serif2, fontWeight: 700, fontSize: 9.5, color: MDPDF.inkSoft, letterSpacing: "0.06em" }}>EJECUTIVO</span>
     </div>
   );
   const PDualItem = ({ item }: { item: MenuDiaItem }) => {
     const isD = !item.precio;
     return (
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 6, marginBottom: 4, paddingBottom: 3, borderBottom: "0.5px solid rgba(200,169,110,0.15)" }}>
-        <span style={{ fontFamily: MDPDF.serif2, fontSize: 12.5, fontWeight: 700, color: MDPDF.dark, flex: 1, textTransform: "uppercase" as const }}>{item.nombre}</span>
-        {isD ? (
-          <div style={{ display: "flex", gap: 18, flexShrink: 0 }}>
-            <span style={{ fontFamily: MDPDF.serif, fontWeight: 700, fontSize: 12, color: "#9a7d3a" }}>{item.precioColacion || "$6.500"}</span>
-            <span style={{ fontFamily: MDPDF.serif, fontWeight: 700, fontSize: 12, color: "#2e7d32" }}>{item.precioEjecutivo || "$8.500"}</span>
-          </div>
-        ) : (
-          <span style={{ fontFamily: MDPDF.serif, fontWeight: 700, fontSize: 12, color: "#9a7d3a", flexShrink: 0 }}>{item.precio}</span>
-        )}
+      <div style={{ marginBottom: "0.16cm" }}>
+        <div style={{ display: "flex", alignItems: "baseline", width: "100%" }}>
+          <span style={{ fontFamily: MDPDF.serif2, fontSize: 9.5, fontWeight: 700, color: MDPDF.inkCream, flex: 1, textTransform: "uppercase" as const, whiteSpace: "nowrap" as const }}>{item.nombre}</span>
+          <span style={{ flex: 1, borderBottom: "1.2px dotted rgba(248,246,234,0.65)", margin: "0 0.1cm", position: "relative", top: -2, minWidth: "0.25cm" }} />
+          {isD ? (
+            <div style={{ display: "flex", gap: 14, flexShrink: 0 }}>
+              <span style={{ fontFamily: MDPDF.serif2, fontWeight: 700, fontSize: 9.5, color: MDPDF.inkCream }}>{item.precioColacion || "$6.500"}</span>
+              <span style={{ fontFamily: MDPDF.serif2, fontWeight: 700, fontSize: 9.5, color: MDPDF.inkSoft }}>{item.precioEjecutivo || "$8.500"}</span>
+            </div>
+          ) : (
+            <span style={{ fontFamily: MDPDF.serif2, fontWeight: 700, fontSize: 9.5, color: MDPDF.inkCream, flexShrink: 0 }}>{item.precio}</span>
+          )}
+        </div>
       </div>
     );
   };
@@ -1772,8 +1853,12 @@ function MenuDiaPDFPreview({ data }: { data: MenuDiaState }) {
     <div id="menu-dia-pdf-container">
       {/* ══ PÁGINA 1 ══ */}
       <MDPagina id="menu-dia-pag1">
+        {/* Header crema */}
         <MDPagHdr titulo="Menú del Día" subtitulo="Almuerzo" pagina={1} />
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14, alignItems: "stretch" }}>
+        {/* Cuerpo verde olivo */}
+        <div style={{ flex: 1, backgroundColor: MDPDF.oliveMain, borderRadius: 2, padding: "0.45cm 0.55cm 0.5cm 0.55cm", display: "flex", flexDirection: "column" }}>
+          <PDualBadges />
+          <div style={{ flex: 1, display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.45cm", alignItems: "start", overflow: "hidden" }}>
           {/* Columna izquierda pág 1 */}
           <div style={{ display: "flex", flexDirection: "column" }}>
             <MDBloque titulo="Platos de Fondo" color={colA}>
@@ -1805,7 +1890,7 @@ function MenuDiaPDFPreview({ data }: { data: MenuDiaState }) {
           {/* Columna derecha pág 1 */}
           <div style={{ display: "flex", flexDirection: "column" }}>
             <MDBloque titulo="Menú Director" color={colE} style={{ flex: 1 }}>
-              <div style={{ fontFamily: MDPDF.serif2, fontSize: 12, color: "#7a6a4a", fontStyle: "italic", marginBottom: 7 }}>Incluye: ensalada, consomé, plato de fondo, postres y bebida.</div>
+              <div style={{ fontFamily: MDPDF.serif2, fontSize: 11, color: MDPDF.inkCream, fontStyle: "italic", marginBottom: 6, lineHeight: 1.3 }}>Incluye: ensalada, consomé, plato de fondo, postres y bebida.</div>
               {data["menu-director"].items.filter(i => i.nombre?.trim()).map((item, i) => <MDItemSimple key={i} nombre={item.nombre} precio={item.precio} />)}
             </MDBloque>
             <MDBloque titulo="Pastas" color={colT}>
@@ -1832,11 +1917,28 @@ function MenuDiaPDFPreview({ data }: { data: MenuDiaState }) {
             </MDBloque>
           </div>
         </div>
+        </div>{/* cierre olive-body */}
+        {/* Footer info restaurante — en espacio crema pág 1 */}
+        <div style={{ marginTop: 10, borderTop: `2px solid ${MDPDF.oliveDark}`, paddingTop: 10, textAlign: "center" }}>
+          <div style={{ fontFamily: MDPDF.serif, fontWeight: 900, fontSize: 13, color: MDPDF.oliveDark, letterSpacing: "0.08em", marginBottom: 5, textTransform: "uppercase" as const }}>
+            Nuestras colaciones y menús disponibles hasta las 16:30
+          </div>
+          <div style={{ display: "flex", justifyContent: "center", gap: 28, marginBottom: 4 }}>
+            <span style={{ fontFamily: MDPDF.serif, fontWeight: 700, fontSize: 12, color: MDPDF.oliveDark }}>📞 229041276</span>
+            <span style={{ fontFamily: MDPDF.serif, fontWeight: 700, fontSize: 12, color: MDPDF.oliveDark }}>💬 +56989058820</span>
+          </div>
+          <div style={{ display: "flex", justifyContent: "center", gap: 20 }}>
+            <span style={{ fontFamily: MDPDF.serif2, fontSize: 12, color: MDPDF.oliveDark }}>✉ restobartinku@gmail.com</span>
+            <span style={{ fontFamily: MDPDF.serif2, fontSize: 12, color: MDPDF.oliveDark }}>📍 Nueva Extremadura 4402, Quinta Normal</span>
+          </div>
+        </div>
       </MDPagina>
 
       {/* ══ PÁGINA 2 ══ */}
       <MDPagina id="menu-dia-pag2">
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14, alignItems: "stretch" }}>
+        <MDPagHdr titulo="Menú del Día" subtitulo="Carta de Bebidas y Más" pagina={2} />
+        <div style={{ flex: 1, backgroundColor: MDPDF.oliveMain, borderRadius: 2, padding: "0.45cm 0.55cm 0.5cm 0.55cm", display: "flex", flexDirection: "column" }}>
+        <div style={{ flex: 1, display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.45cm", alignItems: "start", overflow: "hidden" }}>
           {/* Columna izquierda pág 2 */}
           <div style={{ display: "flex", flexDirection: "column" }}>
             <MDBloque titulo="Platos a la Carta" color={colA}>
@@ -1939,130 +2041,234 @@ function MenuDiaPDFPreview({ data }: { data: MenuDiaState }) {
                 ].map((e, i) => <MDItemSimple key={i} nombre={e.n} precio={e.p} />)}
               </div>
             </MDBloque>
-            {/* Footer */}
-            <div style={{ marginTop: 8, display: "flex", flexDirection: "column", alignItems: "center", gap: 3 }}>
-              <div style={{ display: "flex", alignItems: "center", gap: 6, width: "100%" }}>
-                <div style={{ flex: 1, height: 0.5, background: `linear-gradient(to right, transparent, ${MDPDF.gold})` }} />
-                <div style={{ fontFamily: MDPDF.serif2, fontSize: 10, color: "#8a7a5a", fontStyle: "italic" }}>Reserva: +56 9 8905 8820 · restobartinku@gmail.com · tinkubar.cl</div>
-                <div style={{ flex: 1, height: 0.5, background: `linear-gradient(to left, transparent, ${MDPDF.gold})` }} />
-              </div>
-            </div>
           </div>
         </div>
+        </div>{/* cierre olive-body pág 2 */}
       </MDPagina>
     </div>
   );
 }
 
-// ─── CARTA SÁBADO PDF PREVIEW (1 página letter portrait 216×279mm) ────────────
+// ─── CARTA SÁBADO PDF PREVIEW — Diseño Naranja Tinku · Oficio 21.6×33cm ──────
+const TINKU_ORANGE = "#e66a1f";
+const TINKU_OLIVE  = "#746d4c";
+const TINKU_TEAL   = "#46969b";
+
+// Borde andino SVG repetible (top/bottom/left/right)
+const TINKU_BORDER_H = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='22' viewBox='0 0 64 22'%3E%3Crect width='64' height='22' fill='%23fff8f2'/%3E%3Crect y='0' width='64' height='2.5' fill='%23d9531e'/%3E%3Crect y='19.5' width='64' height='2.5' fill='%23d9531e'/%3E%3Cpolygon points='32,3.5 41,11 32,18.5 23,11' fill='%23f2741f'/%3E%3Cpolygon points='32,6.5 37,11 32,15.5 27,11' fill='%23fff8f2'/%3E%3Crect x='30.5' y='9.5' width='3' height='3' fill='%23c2410c'/%3E%3Cpath d='M0,11 L6,11 L6,7 L12,7 L12,15 L18,15 L18,11 L21,11' fill='none' stroke='%23ea580c' stroke-width='2'/%3E%3Cpath d='M43,11 L46,11 L46,7 L52,7 L52,15 L58,15 L58,11 L64,11' fill='none' stroke='%23ea580c' stroke-width='2'/%3E%3C/svg%3E")`;
+const TINKU_BORDER_V = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='64' viewBox='0 0 22 64'%3E%3Crect width='22' height='64' fill='%23fff8f2'/%3E%3Crect x='0' width='2.5' height='64' fill='%23d9531e'/%3E%3Crect x='19.5' width='2.5' height='64' fill='%23d9531e'/%3E%3Cpolygon points='11,23 18.5,32 11,41 3.5,32' fill='%23f2741f'/%3E%3Cpolygon points='11,27 15.5,32 11,37 6.5,32' fill='%23fff8f2'/%3E%3Crect x='9.5' y='30.5' width='3' height='3' fill='%23c2410c'/%3E%3Cpath d='M11,0 L11,6 L7,6 L7,12 L15,12 L15,18 L11,18 L11,21' fill='none' stroke='%23ea580c' stroke-width='2'/%3E%3Cpath d='M11,43 L11,46 L7,46 L7,52 L15,52 L15,58 L11,58 L11,64' fill='none' stroke='%23ea580c' stroke-width='2'/%3E%3C/svg%3E")`;
+
+// Chakana esquina SVG
+const ChakanaCorner = () => (
+  <div style={{ width: 18, height: 18, backgroundColor: "#c2410c", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+    <svg viewBox="0 0 24 24" width={12} height={12} fill="#fff7ed">
+      <path d="M9 2h6v4h3v3h4v6h-4v3h-3v4H9v-4H6v-3H2V9h4V6h3V2zm3 7a3 3 0 100 6 3 3 0 000-6z"/>
+    </svg>
+  </div>
+);
+
 function CartaSabadoHoja({ id, data }: { id: string; data: MenuSabadoState }) {
-  const colF  = { bg: "rgba(255,249,240,0.95)", border: "#e8d5b0", label: "#b84520" };
-  const colH  = { bg: "rgba(224,242,241,0.90)", border: "#80cbc4", label: "#00695c" };
-  const colC  = { bg: "rgba(255,249,240,0.95)", border: "#e8d5b0", label: "#b84520" };
-  const colP  = { bg: "rgba(252,228,236,0.90)", border: "#f48fb1", label: "#880e4f" };
-  const colB  = { bg: "rgba(240,245,255,0.90)", border: "#b0c4de", label: "#4a6fa5" };
-  const colPo = { bg: "rgba(255,248,225,0.90)", border: "#ffe082", label: "#b8860b" };
+  const fondos = data["platos-fondo"]?.items  ?? MENU_SABADO_DEFAULT["platos-fondo"].items;
+  const hipo   = data["hipocaloricos"]?.items  ?? MENU_SABADO_DEFAULT["hipocaloricos"].items;
+  const carta  = data["carta"]?.items          ?? MENU_SABADO_DEFAULT["carta"].items;
+  const pastas = data["pastas"]?.items         ?? MENU_SABADO_DEFAULT["pastas"].items;
 
-  const SI = ({ n, p, d }: { n: string; p?: string; d?: string }) => (
-    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 4, marginBottom: 5, paddingBottom: 4, borderBottom: "0.5px solid rgba(200,169,110,0.15)" }}>
-      <div>
-        <span style={{ fontFamily: MDPDF.serif2, fontSize: 14, fontWeight: 700, color: MDPDF.dark, lineHeight: 1.3, textTransform: "uppercase" as const }}>{n}</span>
-        {d && <div style={{ fontFamily: MDPDF.serif2, fontSize: 11, color: "#7a6a4a", fontStyle: "italic" }}>{d}</div>}
+  const F = "'Montserrat', sans-serif";
+  const FI = "'Inter', sans-serif";
+
+  const ItemLine = ({ n, p, d, dot = false }: { n: string; p?: string; d?: string; dot?: boolean }) => (
+    <div style={{ marginBottom: 4 }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 6, borderBottom: dot ? `1px dotted #f0c090` : undefined, paddingBottom: dot ? 2 : 0 }}>
+        <span style={{ fontFamily: FI, fontSize: 9.5, fontWeight: 700, color: "#1c1917", flex: 1, textTransform: "uppercase" as const, lineHeight: 1.3 }}>{n}</span>
+        {p && <span style={{ fontFamily: FI, fontSize: 9.5, fontWeight: 700, color: "#1c1917", whiteSpace: "nowrap" as const, flexShrink: 0 }}>{p}</span>}
       </div>
-      {p && <span style={{ fontFamily: MDPDF.serif, fontWeight: 700, fontSize: 14, color: "#9a7d3a", whiteSpace: "nowrap" as const, flexShrink: 0 }}>{p}</span>}
-    </div>
-  );
-  const BL = ({ titulo, color, children, style: extraStyle }: { titulo: string; color: { bg: string; border: string; label: string }; children: React.ReactNode; style?: React.CSSProperties }) => (
-    <div style={{ backgroundColor: color.bg, border: `1px solid ${color.border}`, borderRadius: 6, padding: "8px 13px", marginBottom: 9, ...extraStyle }}>
-      <div style={{ fontFamily: MDPDF.serif, fontWeight: 700, fontSize: 13, color: color.label, letterSpacing: "0.08em", textTransform: "uppercase" as const, marginBottom: 6, paddingBottom: 4, borderBottom: `0.5px solid ${color.border}` }}>{titulo}</div>
-      {children}
+      {d && <div style={{ fontFamily: FI, fontSize: 8, color: "#57534e", marginTop: 1, lineHeight: 1.25 }}>{d}</div>}
     </div>
   );
 
-  const fondos      = data["platos-fondo"]?.items  ?? MENU_SABADO_DEFAULT["platos-fondo"].items;
-  const hipo        = data["hipocaloricos"]?.items  ?? MENU_SABADO_DEFAULT["hipocaloricos"].items;
-  const carta       = data["carta"]?.items          ?? MENU_SABADO_DEFAULT["carta"].items;
-  const pastas      = data["pastas"]?.items         ?? MENU_SABADO_DEFAULT["pastas"].items;
+  const SecHdr = ({ label, price }: { label: string; price?: string }) => (
+    <div style={{ backgroundColor: TINKU_OLIVE, color: "#fff", textAlign: "center", fontFamily: F, fontWeight: 600, fontSize: 11, letterSpacing: "0.05em", padding: "5px 12px", borderRadius: 2, borderBottom: `2px solid ${TINKU_ORANGE}`, marginBottom: 8, textTransform: "uppercase" as const }}>
+      {label}{price ? ` ${price}` : ""}
+    </div>
+  );
+
+  // Encabezado de columna
+  const ColHdr = ({ label }: { label: string }) => (
+    <div style={{ backgroundColor: TINKU_OLIVE, color: "#fff", textAlign: "center", fontFamily: F, fontWeight: 600, fontSize: 11, letterSpacing: "0.05em", padding: "5px 12px", borderRadius: 2, borderBottom: `2px solid ${TINKU_ORANGE}`, marginBottom: 8, textTransform: "uppercase" as const }}>{label}</div>
+  );
 
   return (
     <div
       id={id}
       data-menu-dia-page="true"
-      style={{ width: "216mm", height: "279mm", overflow: "hidden", position: "relative", backgroundColor: MDPDF.bg, backgroundImage: MDPDF.pattern, padding: "7mm 9mm 9mm", boxSizing: "border-box" as const }}
+      style={{
+        width: "21.6cm",
+        height: "33cm",
+        overflow: "hidden",
+        position: "relative",
+        backgroundColor: "#fff",
+        fontFamily: FI,
+        display: "flex",
+        flexDirection: "column",
+      }}
     >
-      <div style={{ position: "absolute", inset: 5, border: `1px solid ${MDPDF.gold}`, borderRadius: 6, pointerEvents: "none" as const, zIndex: 1 }} />
-      <div style={{ position: "absolute", inset: 8, border: `0.5px solid #dfc090`, borderRadius: 4, pointerEvents: "none" as const, zIndex: 1 }} />
-      {[{ top: 8, left: 8 }, { top: 8, right: 8 }, { bottom: 8, left: 8 }, { bottom: 8, right: 8 }].map((pos, i) => (
-        <div key={i} style={{ position: "absolute", ...pos, zIndex: 2 }}>
-          <svg viewBox="0 0 24 24" width={13} height={13} fill="#b8860b" style={{ opacity: 0.4, transform: i % 2 === 1 ? "scaleX(-1)" : undefined }}>
-            <circle cx="12" cy="12" r="2.5" /><ellipse cx="12" cy="6" rx="2" ry="4" /><ellipse cx="12" cy="18" rx="2" ry="4" /><ellipse cx="6" cy="12" rx="4" ry="2" /><ellipse cx="18" cy="12" rx="4" ry="2" />
-          </svg>
+      {/* Borde superior andino */}
+      <div style={{ display: "flex", alignItems: "center", width: "100%", flexShrink: 0 }}>
+        <ChakanaCorner />
+        <div style={{ flex: 1, height: 18, backgroundImage: TINKU_BORDER_H, backgroundRepeat: "repeat-x", backgroundSize: "64px 22px" }} />
+        <ChakanaCorner />
+      </div>
+
+      <div style={{ flex: 1, display: "flex", overflow: "hidden" }}>
+        {/* Borde izq */}
+        <div style={{ width: 18, backgroundImage: TINKU_BORDER_V, backgroundRepeat: "repeat-y", backgroundSize: "22px 64px", flexShrink: 0 }} />
+
+        {/* Contenido principal */}
+        <div style={{ flex: 1, position: "relative", overflow: "hidden", padding: "6px 14px" }}>
+          {/* Watermark logo Tinku */}
+          <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none", opacity: 0.08, zIndex: 0 }}>
+            <svg viewBox="0 0 210 118" width={420} height={236} style={{ transform: "rotate(-12deg)" }}>
+              <g stroke={TINKU_TEAL} strokeWidth="3.2" fill="none" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M72 20 C70 15, 75 13, 73 8" />
+                <path d="M81 18 C79 13, 84 11, 82 6" />
+                <path d="M90 20 C88 15, 93 13, 91 8" />
+                <path d="M65 25 L97 25 C95 34, 89 39, 81 39 C73 39, 67 34, 65 25 Z" fill={TINKU_TEAL} fillOpacity="0.15" />
+                <circle cx="118" cy="21" r="8" />
+                <path d="M118 29 C117 39, 117 48, 118 57" />
+                <path d="M117 36 C108 43, 96 42, 88 37" />
+                <path d="M118 36 C128 40, 132 48, 128 56" />
+              </g>
+              <text x="105" y="94" textAnchor="middle" fontFamily="Montserrat,sans-serif" fontWeight="800" fontSize="44" letterSpacing="2" fill={TINKU_TEAL}>TINKU</text>
+              <text x="105" y="111" textAnchor="middle" fontFamily="Montserrat,sans-serif" fontWeight="700" fontSize="11.5" letterSpacing="4" fill={TINKU_ORANGE}>RESTOBAR</text>
+            </svg>
+          </div>
+
+          <div style={{ position: "relative", zIndex: 1 }}>
+            {/* Header: logo real + título */}
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 16, paddingBottom: 8, borderBottom: `1px solid #fed7aa`, marginBottom: 8 }}>
+              <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/logos/tinku.svg" alt="Tinku" style={{ width: 56, height: 56, objectFit: "contain" }} />
+                <div style={{ fontFamily: F, fontWeight: 800, fontSize: 20, color: TINKU_TEAL, letterSpacing: 1, marginTop: 2 }}>TINKU</div>
+                <div style={{ fontFamily: F, fontWeight: 700, fontSize: 8, color: TINKU_TEAL, letterSpacing: 3 }}>RESTOBAR</div>
+              </div>
+              <div style={{ backgroundColor: TINKU_OLIVE, color: "#fff", borderRadius: 8, padding: "10px 22px", textAlign: "center", borderLeft: `4px solid ${TINKU_ORANGE}`, minWidth: 220 }}>
+                <div style={{ fontFamily: F, fontSize: 18, fontWeight: 600, letterSpacing: 2, textTransform: "uppercase" as const, lineHeight: 1.2 }}>MENÚ SÁBADO</div>
+                <div style={{ fontSize: 9, fontWeight: 500, letterSpacing: 2, textTransform: "uppercase" as const, color: "#e7e5d8", marginTop: 3 }}>ENSALADA O CONSOME</div>
+              </div>
+            </div>
+
+            {/* Sección platos principales — 2 columnas compactas */}
+            <div style={{ marginBottom: 8, maxWidth: 640, marginLeft: "auto", marginRight: "auto" }}>
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "2px 16px" }}>
+                {[
+                  { n: "Costillar Asada / Puré al Merquen", p: "$ 10.800" },
+                  { n: "Carne Mechada + Agregado", p: "$ 9.800" },
+                  { n: "Cazuela de Ave/ Vacuno", p: "$ 9.000" },
+                  { n: "Ají de Gallina", p: "$ 9.800", d: "(arroz y papa cocida)" },
+                  { n: "Pescado Frito / Papa Mayo", p: "$ 9.500" },
+                  { n: "Rissoto de Mariscos", p: "$ 14.800" },
+                  { n: "Filete Mar y Tierra", p: "$ 14.800" },
+                  { n: "Pasta a la Huacaina c/ Bistec", p: "$ 14.800" },
+                  { n: "Reineta a lo Macho + Ag", p: "$ 15.800" },
+                  { n: "Pollo a la Plancha + Ag", p: "$ 9.800" },
+                  { n: "Porotos con Rienda y Longaniza", p: "$ 8.100" },
+                  { n: "Pastel de Choclo + Ensalada", p: "$ 9.800" },
+                ].map((i, k) => <ItemLine key={k} n={i.n} p={i.p} d={i.d} dot />)}
+              </div>
+            </div>
+
+            {/* Sección inferior: Hipocalóricos | Carta + Pastas */}
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, alignItems: "start" }}>
+              {/* Hipocalóricos — usa datos del admin */}
+              <div>
+                <SecHdr label="Platos Hipocalóricos" price="$7.800" />
+                <div style={{ display: "flex", flexDirection: "column", gap: 5 }}>
+                  {hipo.length > 0
+                    ? hipo.filter(i => i.nombre?.trim()).map((i, k) => (
+                        <div key={k}>
+                          <div style={{ fontFamily: FI, fontSize: 9, fontWeight: 700, color: "#1c1917", textTransform: "uppercase" as const }}>{i.nombre}</div>
+                          {i.descripcion && <div style={{ fontFamily: FI, fontSize: 8, color: "#57534e", marginTop: 1 }}>{i.descripcion}</div>}
+                          {i.precio && <div style={{ fontFamily: FI, fontSize: 9, fontWeight: 700, color: "#1c1917", textAlign: "right" as const }}>{i.precio}</div>}
+                        </div>
+                      ))
+                    : [
+                        { n: "Ensalada Pasta Pavo", d: "(mix lechuga cherry, cebolla morada, palta, choclo)" },
+                        { n: "Salpicón de Lomito al Agua o Pollo", d: "(base lechuga, papas cubo, atún, huevo duro, zanahoria, tomate)" },
+                        { n: "Gohan de Pollo", p: "$ 7.800", d: "(arroz, palta, queso finadelfia, pollo y salsa teriyaki)" },
+                        { n: "Gohan con Camarones", p: "$ 9.000", d: "(arroz, palta, queso finadelfia, camarón y salsa teriyaki)" },
+                        { n: "Ensalada Griega", d: "(mix lechuga, queso fresco, cherry, aceitunas y baguette)" },
+                        { n: "Ensalada César con Camarones", p: "$ 8.000" },
+                        { n: "Ensalada Pasta César", d: "(mix lechuga, espirales, crotones, pollo, parmesano + salsa)" },
+                        { n: "Ensalada César Tradicional", d: "(mix lechuga, crotones, pollo, parmesano y salsa)" },
+                        { n: "Vegetales con Lomitos o Pollo a la Plancha", d: "" },
+                      ].map((i, k) => (
+                        <div key={k}>
+                          <div style={{ display: "flex", justifyContent: "space-between", fontFamily: FI, fontSize: 9, fontWeight: 700, color: "#1c1917" }}>
+                            <span style={{ flex: 1 }}>{i.n}</span>
+                            {i.p && <span style={{ flexShrink: 0 }}>{i.p}</span>}
+                          </div>
+                          {i.d && <div style={{ fontFamily: FI, fontSize: 8, color: "#57534e", marginTop: 1 }}>{i.d}</div>}
+                        </div>
+                      ))
+                  }
+                </div>
+              </div>
+
+              {/* Derecha: Platos a la Carta + Pastas */}
+              <div>
+                <ColHdr label="Plato a la Carta" />
+                <div style={{ display: "flex", flexDirection: "column", gap: 2, marginBottom: 6 }}>
+                  {carta.length > 0
+                    ? carta.filter(i => i.nombre?.trim()).map((i, k) => <ItemLine key={k} n={i.nombre} p={i.precio || undefined} d={i.descripcion || undefined} />)
+                    : [
+                        { n: "Ceviche de Reineta a lo Peruano", p: "$ 15.800" },
+                        { n: "Ceviche Chileno", p: "$ 15.800" },
+                        { n: "Reineta a la Mantequilla", p: "$ 14.800" },
+                        { n: "Salmón a la Plancha", p: "$ 14.800" },
+                        { n: "Chorillana Individual", p: "$ 14.500" },
+                        { n: "Lomo Saltado", p: "$ 14.500" },
+                        { n: "Bistes de Lomo V", p: "$ 13.800" },
+                        { n: "Arroz Chaufa de Lomo", p: "$ 14.000" },
+                        { n: "Tallarín Saltado de Carne o Pollo", p: "$ 14.800" },
+                        { n: "Lomo Vetado a lo Pobre", p: "$ 14.800" },
+                        { n: "Pollo a lo Pobre", p: "$ 13.800" },
+                        { n: "Chuleta Parrillera a lo Pobre", p: "$ 13.800" },
+                        { n: "Lomo al Vino con Champiñones", p: "$ 14.800" },
+                      ].map((i, k) => <ItemLine key={k} n={i.n} p={i.p} />)
+                  }
+                  <div style={{ marginTop: 4, fontSize: 8, color: "#44403c", backgroundColor: "rgba(249,115,22,0.08)", borderLeft: `2px solid ${TINKU_ORANGE}`, padding: "3px 6px", borderRadius: "0 4px 4px 0" }}>
+                    <strong>AGREGADO:</strong> PAPAS FRITAS / PAPAS AL MERQUEN / ARROZ / PAPAS COCIDAS O VEGETALES
+                  </div>
+                </div>
+
+                <ColHdr label="Pastas" />
+                <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+                  {pastas.length > 0
+                    ? pastas.filter(i => i.nombre?.trim()).map((i, k) => <ItemLine key={k} n={i.nombre} p={i.precio || undefined} />)
+                    : [
+                        { n: "Tallarines a la Boloñesa + Huevo Frito", p: "$ 8.900" },
+                        { n: "Tallarines al Pesto", p: "$ 8.900" },
+                        { n: "Tallarines Alfredo", p: "$ 8.900" },
+                        { n: "Tallarines con Mechada", p: "$ 9.800" },
+                        { n: "Tallarines en Salsa de Camarones", p: "$ 12.800" },
+                      ].map((i, k) => <ItemLine key={k} n={i.n} p={i.p} />)
+                  }
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-      ))}
-      <div style={{ position: "relative", zIndex: 2 }}>
-        {/* Header */}
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 10, paddingBottom: 8, borderBottom: `1px solid ${MDPDF.gold}` }}>
-          <div style={{ width: 36, height: 36, borderRadius: "50%", border: `1.5px solid ${MDPDF.gold}`, display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden", padding: 2, flexShrink: 0, backgroundColor: "rgba(255,255,255,0.3)" }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logos/tinku.svg" alt="Tinku" style={{ width: "100%", height: "100%", objectFit: "contain", filter: "brightness(0.15) sepia(1) hue-rotate(10deg) saturate(3)" }} />
-          </div>
-          <div style={{ textAlign: "center", flex: 1 }}>
-            <div style={{ fontFamily: MDPDF.serif, fontSize: 20, fontWeight: 900, color: MDPDF.dark, letterSpacing: "0.18em", lineHeight: 1 }}>TINKU</div>
-            <div style={{ fontFamily: MDPDF.serif2, fontSize: 9, color: "#8a7a5a", letterSpacing: "0.2em", fontStyle: "italic" }}>Restobar · Nueva Extremadura #4402</div>
-            <div style={{ fontFamily: MDPDF.serif, fontSize: 13, fontWeight: 700, color: MDPDF.terracota, letterSpacing: "0.12em", textTransform: "uppercase" as const, marginTop: 3 }}>Carta Sábado</div>
-          </div>
-          <div style={{ width: 36, height: 36, borderRadius: "50%", border: `1.5px solid ${MDPDF.gold}`, display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden", padding: 2, flexShrink: 0, backgroundColor: "rgba(255,255,255,0.3)" }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logos/tinku.svg" alt="Tinku" style={{ width: "100%", height: "100%", objectFit: "contain", filter: "brightness(0.15) sepia(1) hue-rotate(10deg) saturate(3)" }} />
-          </div>
-        </div>
-        {/* Grid 3 columnas */}
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 10, alignItems: "start" }}>
-          {/* Col 1: Fondos + Hipocalóricos */}
-          <div>
-            <BL titulo="Platos de Fondo" color={colF}>
-              {fondos.filter(i => i.nombre?.trim()).map((i, k) => <SI key={k} n={i.nombre} p={i.precio || undefined} d={i.descripcion || undefined} />)}
-            </BL>
-            <BL titulo="Ensaladas Hipocalóricas" color={colH}>
-              {hipo.filter(i => i.nombre?.trim()).map((i, k) => <SI key={k} n={i.nombre} p={i.precio || undefined} d={i.descripcion || undefined} />)}
-            </BL>
-          </div>
-          {/* Col 2: Platos a la Carta */}
-          <div>
-            <BL titulo="Platos a la Carta" color={colC}>
-              {carta.filter(i => i.nombre?.trim()).map((i, k) => <SI key={k} n={i.nombre} p={i.precio || undefined} d={i.descripcion || undefined} />)}
-            </BL>
-          </div>
-          {/* Col 3: Pastas + Bebidas fijas + Postres fijos */}
-          <div>
-            <BL titulo="Pastas" color={colP}>
-              {pastas.filter(i => i.nombre?.trim()).map((i, k) => <SI key={k} n={i.nombre} p={i.precio || undefined} d={i.descripcion || undefined} />)}
-            </BL>
-            <BL titulo="Bebidas" color={colB}>
-              <SI n="Agua Mineral / Sin Gas" p="$1.500" />
-              <SI n="Jugo Néctar"            p="$1.800" />
-              <SI n="Bebida en Lata"         p="$2.000" />
-              <SI n="Bebida Vidrio"          p="$2.500" />
-              <SI n="Jugo Natural del Día"   p="$2.500" />
-              <SI n="Jugo Natural Grande"    p="$4.500" />
-            </BL>
-            <BL titulo="Postres" color={colPo}>
-              <SI n="Torta Tres Leches"   p="$4.000" />
-              <SI n="Tiramisú"            p="$4.000" />
-              <SI n="Kuchen de Frambuesa" p="$4.000" />
-              <SI n="Volcán con Helado"   p="$6.000" />
-              <SI n="Copa de Helado"      p="$2.900" />
-            </BL>
-          </div>
-        </div>
-        {/* Footer */}
-        <div style={{ marginTop: 8, display: "flex", alignItems: "center", gap: 6 }}>
-          <div style={{ flex: 1, height: 0.5, background: `linear-gradient(to right, transparent, ${MDPDF.gold})` }} />
-          <div style={{ fontFamily: MDPDF.serif2, fontSize: 9, color: "#8a7a5a", fontStyle: "italic", textAlign: "center" as const }}>
-            Reserva: +56 9 8905 8820 · restobartinku@gmail.com · tinkubar.cl
-          </div>
-          <div style={{ flex: 1, height: 0.5, background: `linear-gradient(to left, transparent, ${MDPDF.gold})` }} />
-        </div>
+
+        {/* Borde der */}
+        <div style={{ width: 18, backgroundImage: TINKU_BORDER_V, backgroundRepeat: "repeat-y", backgroundSize: "22px 64px", flexShrink: 0 }} />
+      </div>
+
+      {/* Borde inferior andino */}
+      <div style={{ display: "flex", alignItems: "center", width: "100%", flexShrink: 0 }}>
+        <ChakanaCorner />
+        <div style={{ flex: 1, height: 18, backgroundImage: TINKU_BORDER_H, backgroundRepeat: "repeat-x", backgroundSize: "64px 22px" }} />
+        <ChakanaCorner />
       </div>
     </div>
   );
@@ -2154,11 +2360,11 @@ function EditorCarta() {
 <meta charset="utf-8"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet"/>
 <style>
-  @page { size: letter portrait; margin: 0; }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { width: 216mm; background: #faf6ee; }
+  @page { size: 22cm 34cm; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  html, body { width: 22cm; background: #f7f6f1; }
   [data-menu-dia-page] { display: block; page-break-after: always; break-after: page; }
   [data-menu-dia-page]:last-child { page-break-after: auto; }
 </style>
@@ -2172,7 +2378,7 @@ function EditorCarta() {
         const response = await fetch("https://aew1hdrora.execute-api.us-east-1.amazonaws.com/api/pdf", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ html, format: "letter", landscape: false }),
+          body: JSON.stringify({ html, width: "21.6cm", height: "33cm" }),
           signal: ctrl.signal,
         });
         clearTimeout(timer);
@@ -2311,25 +2517,42 @@ function EditorCarta() {
                         const logoBase64 = `data:image/svg+xml;base64,${btoa(unescape(encodeURIComponent(logoText)))}`;
                         outerHTML = outerHTML.replace(/src="\/logos\/tinku\.svg"/g, `src="${logoBase64}"`);
                       } catch { /* silencioso */ }
-                      const html = `<!DOCTYPE html><html><head><meta charset="utf-8"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous"/><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet"/><style>@page{size:letter portrait;margin:0;}*{margin:0;padding:0;box-sizing:border-box;}html,body{width:216mm;background:#faf6ee;}[data-menu-dia-page]{display:block;page-break-after:always;break-after:page;}[data-menu-dia-page]:last-child{page-break-after:auto;}</style></head><body>${outerHTML}</body></html>`;
+                      const html = `<!DOCTYPE html><html><head><meta charset="utf-8"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet"/><style>@page{size:21.6cm 33cm;margin:0;}*{margin:0;padding:0;box-sizing:border-box;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;}html,body{width:21.6cm;background:#fff;font-family:'Inter',sans-serif;}[data-menu-dia-page]{display:block;page-break-after:always;break-after:page;}[data-menu-dia-page]:last-child{page-break-after:auto;}</style></head><body>${outerHTML}</body></html>`;
                       const ctrl = new AbortController();
                       const timer = setTimeout(() => ctrl.abort(), 55000);
-                      const response = await fetch("https://aew1hdrora.execute-api.us-east-1.amazonaws.com/api/pdf", {
-                        method: "POST",
-                        headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify({ html, format: "letter", landscape: false }),
-                        signal: ctrl.signal,
-                      });
+                      let response: Response;
+                      try {
+                        response = await fetch("https://aew1hdrora.execute-api.us-east-1.amazonaws.com/api/pdf", {
+                          method: "POST",
+                          headers: { "Content-Type": "application/json" },
+                          body: JSON.stringify({ html, width: "22cm", height: "34cm" }),
+                          signal: ctrl.signal,
+                        });
+                      } catch (fetchErr) {
+                        clearTimeout(timer);
+                        console.error("PDF fetch error:", fetchErr);
+                        alert("No se pudo conectar al servidor de PDF. Verifica tu conexión e intenta de nuevo.");
+                        setGeneratingSabado(false);
+                        return;
+                      }
                       clearTimeout(timer);
-                      if (!response.ok) throw new Error(`API error ${response.status}`);
+                      if (!response.ok) {
+                        const errText = await response.text().catch(() => "");
+                        console.error(`API PDF error ${response.status}:`, errText);
+                        throw new Error(`Error del servidor: ${response.status}. ${errText.slice(0, 100)}`);
+                      }
                       const blob = await response.blob();
+                      if (!blob || blob.size === 0) {
+                        console.error("PDF blob vacío — size:", blob?.size);
+                        throw new Error("El servidor devolvió un PDF vacío. Intenta de nuevo.");
+                      }
                       const url = URL.createObjectURL(blob);
                       const a = document.createElement("a");
                       a.href = url; a.download = "carta-sabado-tinku.pdf"; a.click();
-                      URL.revokeObjectURL(url);
+                      setTimeout(() => URL.revokeObjectURL(url), 1000);
                     } catch (e) {
-                      console.error("PDF error:", e);
-                      alert("Error al generar el PDF. Intenta de nuevo.");
+                      console.error("PDF Carta Sábado error completo:", e);
+                      alert(`Error al generar el PDF: ${e instanceof Error ? e.message : "Error desconocido"}. Intenta de nuevo.`);
                     } finally {
                       setGeneratingSabado(false);
                     }
@@ -2399,59 +2622,8 @@ function AdminPanel({ onLogout }: { onLogout: () => void }) {
   const previewRef = useRef<HTMLDivElement>(null);
   const [generatingPdf, setGeneratingPdf] = useState(false);
 
-  const handleDownloadPDF = async () => {
-    if (!previewRef.current) return;
-    setGeneratingPdf(true);
-    try {
-      const el = previewRef.current;
-
-      // Convertir logo SVG a base64 para que Lambda lo pueda renderizar
-      let outerHTML = el.outerHTML;
-      try {
-        const logoResp = await fetch("/logos/tinku.svg");
-        const logoText = await logoResp.text();
-        const logoBase64 = `data:image/svg+xml;base64,${btoa(unescape(encodeURIComponent(logoText)))}`;
-        outerHTML = outerHTML.replace(/src="\/logos\/tinku\.svg"/g, `src="${logoBase64}"`);
-      } catch {
-        // Si falla la carga del logo, continúa sin él
-      }
-
-      const html = `<!DOCTYPE html>
-<html>
-<head>
-<meta charset="utf-8"/>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet"/>
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { background: #f5edd8; display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 8px; }
-</style>
-</head>
-<body>${outerHTML}</body>
-</html>`;
-
-      const response = await fetch("https://aew1hdrora.execute-api.us-east-1.amazonaws.com/api/pdf", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ html }),
-      });
-
-      if (!response.ok) throw new Error(`API error ${response.status}`);
-
-      const blob = await response.blob();
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `minuta-tinku-${(minuta.periodo || "semanal").replace(/\s/g, "-").toLowerCase()}.pdf`;
-      a.click();
-      URL.revokeObjectURL(url);
-    } catch (e) {
-      console.error("PDF error:", e);
-      window.print(); // fallback
-    } finally {
-      setGeneratingPdf(false);
-    }
+  const handleDownloadPDF = () => {
+    window.print();
   };
 
   const MESES = ["", "ENERO", "FEBRERO", "MARZO", "ABRIL", "MAYO", "JUNIO", "JULIO", "AGOSTO", "SEPTIEMBRE", "OCTUBRE", "NOVIEMBRE", "DICIEMBRE"];
